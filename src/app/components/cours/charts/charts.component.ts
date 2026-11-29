@@ -79,10 +79,9 @@ export class ChartsComponent {
 
   private listePeriodes(intervalle: number): number[] {
     const periodes = [];
-    let i = intervalle;
+    let i = 0;
     while (i < ChartsComponent.NB_JOURS_MAX) {
-      periodes.push(i);
-      i += intervalle;
+      periodes.push(i+= intervalle);
     }
     return periodes;
   }
