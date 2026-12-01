@@ -30,7 +30,7 @@ describe('JaugeComponent', () => {
   });
 
   it('should display translated min and max labels', () => {
-    const donnees = {cours: 3, plusBas: 2, plusHaut: 5};
+    const donnees = {cours: 3, ouverture: 4, plusBas: 2, plusHaut: 5};
     fixture.componentRef.setInput('donnees', donnees);
     fixture.detectChanges();
 
@@ -40,8 +40,8 @@ describe('JaugeComponent', () => {
     expect(labels[1].nativeElement.textContent.trim()).toContain(donnees.plusHaut);
   });
 
-  it('should render percentage bar with correct width and red class when < 50%', () => {
-    const donnees = {cours: 5, plusBas: 4, plusHaut: 8};
+  it('should render percentage bar with correct width and red class when cours < ouverture', () => {
+    const donnees = {cours: 5, ouverture: 6, plusBas: 4, plusHaut: 8};
     fixture.componentRef.setInput('donnees', donnees);
     fixture.detectChanges();
 
@@ -53,8 +53,8 @@ describe('JaugeComponent', () => {
     expect(barEl.classList.contains('vert')).toBeFalse();
   });
 
-  it('should render percentage bar with green class when >= 50%', () => {
-    const donnees = {cours: 7, plusBas: 4, plusHaut: 8};
+  it('should render percentage bar with green class when cours >= ouverture', () => {
+    const donnees = {cours: 7, ouverture: 6, plusBas: 4, plusHaut: 8};
     fixture.componentRef.setInput('donnees', donnees);
     fixture.detectChanges();
 

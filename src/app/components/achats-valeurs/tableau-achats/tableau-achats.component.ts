@@ -72,7 +72,7 @@ export class TableauAchatsComponent {
   }
 
   private recupererCours() {
-    const tickers = Array.from(new Set(this.achatValeurDecores!.map(achat => achat.valeur.ticker)));
+    const tickers = new Set(this.achatValeurDecores!.map(achat => achat.valeur.ticker));
     this.totauxClotures = 0;
     this.coursService.chargerCoursTickersWithLimit(tickers, 1)
       .subscribe(liste => {

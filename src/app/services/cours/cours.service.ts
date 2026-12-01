@@ -75,10 +75,9 @@ export class CoursService {
     );
   }
 
-  // TODO : remplacer les tickers: Array<string> par tickers: Set<string>
-  public chargerCoursTickersWithLimit(tickers: Array<string>, limit: number): Observable<DTOCoursAvecListeAllege[]> {
-    if (tickers.length > 0) {
-      const liste: string = tickers.reduce((t1, t2) => t1 + ',' + t2);
+  public chargerCoursTickersWithLimit(tickers: Set<string>, limit: number): Observable<DTOCoursAvecListeAllege[]> {
+    if (tickers.size > 0) {
+      const liste: string = (Array.from(tickers)).reduce((t1, t2) => t1 + ',' + t2);
       return this.http.get<DTOCoursAvecListeAllege[]>(
         `/bourse/cours/tickers/${limit}?tickers=${liste}`
       );
