@@ -169,7 +169,7 @@
         }
       },
       "EVALUATION_ACTUALITES": {
-        "EVALUATION": "Evaluation des actualités zonebourse",
+        "EVALUATION": "Evaluation des actualités ABCBourse",
         "EVALUATION_DATE": "Evaluation des actualités à {{heure}}",
         "RAFRAICHIR": "Rafraîchir",
         "FERMER": "Fermer",

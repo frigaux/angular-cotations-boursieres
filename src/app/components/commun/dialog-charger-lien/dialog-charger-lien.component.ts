@@ -5,9 +5,8 @@ import {AbcBourseService} from '../../../services/abc-bourse/abc-bourse.service'
 import {LoaderComponent} from '../../loader/loader.component';
 import {DTOInformation} from '../../../services/boursorama/dto-information.interface';
 import {BoursoramaService} from '../../../services/boursorama/boursorama.service';
-import {DTOActualitesZoneBourse} from '../../../services/zone-bourse/dto-actualites-zone-bourse.interface';
 import {Observable} from 'rxjs';
-import {ZoneBourseService} from '../../../services/zone-bourse/zone-bourse.service';
+import {DTOActualitesScoreABCBourse} from '../../../services/abc-bourse/dto-actualites-score-abc-bourse.interface';
 
 @Component({
   selector: 'app-dialog-charger-lien',
@@ -22,12 +21,11 @@ export class DialogChargerLienComponent {
   // données pour la vue
   loading: boolean = false;
   visible: boolean | WritableSignal<boolean> = false;
-  actualite?: DTOActualiteTicker | DTOInformation | DTOActualitesZoneBourse;
+  actualite?: DTOActualiteTicker | DTOInformation | DTOActualitesScoreABCBourse;
   html?: string;
 
   constructor(private abcBourseService: AbcBourseService,
-              private boursoramaService: BoursoramaService,
-              private zoneBourseService: ZoneBourseService) {
+              private boursoramaService: BoursoramaService) {
   }
 
   afficherActualiteABCBourse(actualite: DTOActualiteTicker) {
@@ -38,11 +36,11 @@ export class DialogChargerLienComponent {
     this.chargerEtAfficher(actualite, (pathname: string) => this.boursoramaService.chargerLien(pathname));
   }
 
-  afficherActualiteZoneBourse(actualite: DTOActualitesZoneBourse) {
-    this.chargerEtAfficher(actualite, (pathname: string) => this.zoneBourseService.chargerLien(pathname));
+  afficherActualiteScoreABCBourse(actualite: DTOActualitesScoreABCBourse) {
+    this.chargerEtAfficher(actualite, (pathname: string) => this.abcBourseService.chargerLien(pathname));
   }
 
-  private chargerEtAfficher(actualite: DTOActualiteTicker | DTOInformation | DTOActualitesZoneBourse,
+  private chargerEtAfficher(actualite: DTOActualiteTicker | DTOInformation | DTOActualitesScoreABCBourse,
                             chargerLien: (pathname: string) => Observable<string>) {
     this.loading = true;
     this.visible = true;

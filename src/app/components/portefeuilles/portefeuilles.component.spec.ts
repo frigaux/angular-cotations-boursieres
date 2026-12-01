@@ -15,7 +15,6 @@ import {DTOAchat} from '../../services/valeurs/dto-achat.interface';
 import {CurrencyPipe, DatePipe, DecimalPipe, PercentPipe} from '@angular/common';
 import {AbcBourseService} from '../../services/abc-bourse/abc-bourse.service';
 import {BoursoramaService} from '../../services/boursorama/boursorama.service';
-import {ZoneBourseService} from '../../services/zone-bourse/zone-bourse.service';
 import {ParametrageService} from '../../services/parametrage/parametrage.service';
 import {DividendesService} from '../../services/dividendes/dividendes.service';
 import {DIVIDENDES_BY_TICKER} from '../../services/jdd/jdd-dividendes.dataset';
@@ -31,7 +30,6 @@ describe('PortefeuillesComponent', () => {
   const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickersWithLimit']);
   const mockAbcBourseService = jasmine.createSpyObj('AbcBourseService', ['chargerActualites']);
   const mockBoursoramaService = jasmine.createSpyObj('BoursoramaService', ['chargerCoursTicker']);
-  const mockZoneBourseService = jasmine.createSpyObj('ZoneBourseService', ['chargerActualites']);
   const mockParametrageService = jasmine.createSpyObj('ParametrageService', ['chargerUrlSauvegardeRestauration', 'sauvegarder', 'restaurer']);
   const mockDividendesService = jasmine.createSpyObj('DividendesService', ['chargerMapByTicker', 'onUpdate']);
 
@@ -50,7 +48,6 @@ describe('PortefeuillesComponent', () => {
         {provide: CoursService, useValue: mockCoursService},
         {provide: AbcBourseService, useValue: mockAbcBourseService},
         {provide: BoursoramaService, useValue: mockBoursoramaService},
-        {provide: ZoneBourseService, useValue: mockZoneBourseService},
         {provide: ParametrageService, useValue: mockParametrageService},
         {provide: DividendesService, useValue: mockDividendesService},
         ConfirmationService,

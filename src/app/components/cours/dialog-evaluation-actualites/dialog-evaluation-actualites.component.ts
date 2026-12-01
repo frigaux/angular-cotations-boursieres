@@ -2,14 +2,14 @@ import {Component, input, InputSignal, NgZone, viewChild} from '@angular/core';
 import {Dialog} from 'primeng/dialog';
 import {LoaderComponent} from '../../loader/loader.component';
 import {TranslatePipe} from '@ngx-translate/core';
-import {ZoneBourseService} from '../../../services/zone-bourse/zone-bourse.service';
-import {DTOActualitesZoneBourse} from '../../../services/zone-bourse/dto-actualites-zone-bourse.interface';
 import {TableModule} from 'primeng/table';
 import {DatePipe} from '@angular/common';
 import {PopoverActionsValeurComponent} from '../popover-actions-valeur/popover-actions-valeur.component';
 import {DTOValeur} from '../../../services/valeurs/dto-valeur.interface';
 import {DialogChargerLienComponent} from '../../commun/dialog-charger-lien/dialog-charger-lien.component';
 import {IconeVariation} from '../../../directives/icone-variation';
+import {AbcBourseService} from '../../../services/abc-bourse/abc-bourse.service';
+import {DTOActualitesScoreABCBourse} from '../../../services/abc-bourse/dto-actualites-score-abc-bourse.interface';
 
 @Component({
   selector: 'app-dialog-evaluation-actualites',
@@ -41,9 +41,9 @@ export class DialogEvaluationActualitesComponent {
   visible: boolean = false;
   loading: boolean = false;
   heure?: Date;
-  actualites?: Array<DTOActualitesZoneBourse>;
+  actualites?: Array<DTOActualitesScoreABCBourse>;
 
-  constructor(private zoneBourseService: ZoneBourseService, private zone: NgZone) {
+  constructor(private abcBourseService: AbcBourseService, private zone: NgZone) {
   }
 
   private intercepteurValeurs(valeurByTicker: Map<string, DTOValeur> | undefined) {
@@ -55,7 +55,7 @@ export class DialogEvaluationActualitesComponent {
     if (this.valeurByTicker) {
       this.loading = true;
       this.heure = new Date();
-      this.zoneBourseService.chargerActualites(2, this.valeurByTicker)
+      this.abcBourseService.chargerActualitesAvecScore()
         .subscribe({
           next: actualites => {
             this.zone.run(() => {
@@ -69,13 +69,13 @@ export class DialogEvaluationActualitesComponent {
     }
   }
 
-  protected afficherActions(event: MouseEvent, actualite: DTOActualitesZoneBourse) {
+  protected afficherActions(event: MouseEvent, actualite: DTOActualitesScoreABCBourse) {
     if (actualite.ticker) {
       this.actionsValeur()?.afficher(event, actualite.ticker);
     }
   }
 
-  protected afficherActualite(actualite: DTOActualitesZoneBourse) {
-    this.dialogChargerLienComponent()?.afficherActualiteZoneBourse(actualite);
+  protected afficherActualite(actualite: DTOActualitesScoreABCBourse) {
+    this.dialogChargerLienComponent()?.afficherActualiteScoreABCBourse(actualite);
   }
 }

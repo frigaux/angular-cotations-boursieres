@@ -6,6 +6,7 @@ import {firstValueFrom, lastValueFrom} from 'rxjs';
 import {DTOInformationsTickerABCBourse} from './dto-informations-ticker-abc-bourse.class';
 import {DTOActualitesABCBourse} from './dto-actualites-abc-bourse.class';
 import {DTOIdentiteTickerAbcbourse} from './dto-identite-ticker-abcbourse';
+import {DTOActualitesScoreABCBourse} from './dto-actualites-score-abc-bourse.interface';
 
 describe('AbcBourseService', () => {
   let service: AbcBourseService;
@@ -94,5 +95,17 @@ describe('AbcBourseService', () => {
     expect(actualites.adresse).toBeTruthy();
     expect(actualites.telephone).toBeTruthy();
     expect(actualites.dateAssemblee).toBeTruthy();
+  });
+
+  it('given AbcBourseService when #chargerActualitesAvecScore then on récupère les actualités du jour avec un score', async () => {
+    const promiseActualites: Promise<Array<DTOActualitesScoreABCBourse>> = firstValueFrom(service.chargerActualitesAvecScore());
+    const actualites = await promiseActualites;
+    expect(actualites.length).toBeGreaterThan(0);
+    actualites.forEach(actualite => {
+      expect(actualite.date).toBeDefined();
+      expect(actualite.titre).toBeDefined();
+      expect(actualite.pathname).toBeDefined();
+      expect(actualite.score).toBeDefined();
+    });
   });
 });

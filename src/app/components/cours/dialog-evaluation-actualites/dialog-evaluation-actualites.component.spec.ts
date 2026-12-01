@@ -1,17 +1,17 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
 import {DialogEvaluationActualitesComponent} from './dialog-evaluation-actualites.component';
-import {ZoneBourseService} from '../../../services/zone-bourse/zone-bourse.service';
 import {TranslateModule} from '@ngx-translate/core';
 import {DTOValeur} from '../../../services/valeurs/dto-valeur.interface';
 import {VALEURS} from '../../../services/jdd/jdd-valeurs.dataset';
 import {of} from 'rxjs';
+import {AbcBourseService} from '../../../services/abc-bourse/abc-bourse.service';
 
 describe('DialogConseils', () => {
   let component: DialogEvaluationActualitesComponent;
   let fixture: ComponentFixture<DialogEvaluationActualitesComponent>;
 
-  const mockZoneBourseService = jasmine.createSpyObj('ZoneBourseService', ['chargerActualites']);
+  const mockAbcBourseService = jasmine.createSpyObj('AbcBourseService', ['chargerActualitesAvecScore']);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -20,7 +20,7 @@ describe('DialogConseils', () => {
         TranslateModule.forRoot({})
       ],
       providers: [
-        {provide: ZoneBourseService, useValue: mockZoneBourseService}
+        {provide: AbcBourseService, useValue: mockAbcBourseService}
       ]
     })
       .compileComponents();
@@ -35,7 +35,7 @@ describe('DialogConseils', () => {
     fixture.detectChanges();
     const valeurByTicker = new Map<string, DTOValeur>();
     VALEURS.forEach(valeur => valeurByTicker!.set(valeur.ticker, valeur));
-    mockZoneBourseService.chargerActualites.and.returnValue(of([]));
+    mockAbcBourseService.chargerActualitesAvecScore.and.returnValue(of([]));
     fixture.componentRef.setInput('valeurs', valeurByTicker);
     component.reinitialiserVue();
   });

@@ -15,6 +15,7 @@ import {DTOCotations} from './dto-cotations.interface';
 import {DTOIdentiteTickerAbcbourse} from './dto-identite-ticker-abcbourse';
 import {LocalStorageService} from '../local-storage/local-storage.service';
 import {LocalStorable} from '../local-storage/local-storable.enum';
+import {DTOActualitesScoreABCBourse} from './dto-actualites-score-abc-bourse.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -23,7 +24,46 @@ export class AbcBourseService {
   private static readonly HEADERS = new HttpHeaders()
     .set('Accept', 'text/html; charset=utf-8');
 
+  private static readonly SCORE: Array<{ positif: string, negatif: string }> = [
+    {positif: 'accroit', negatif: 'plonge'},
+    {positif: 'achat', negatif: 'vente'},
+    {positif: 'allege', negatif: 'pese'},
+    {positif: 'conforte', negatif: 'divise'},
+    {positif: 'croissant', negatif: 'decroissant'},
+    {positif: 'encourageant', negatif: 'decevant'},
+    {positif: 'essor', negatif: 'chute'},
+    {positif: 'exceptionnel', negatif: 'catastrophique'},
+    {positif: 'favorable', negatif: 'defavorable'},
+    {positif: 'euphorie', negatif: 'inquietude'},
+    {positif: 'gain', negatif: 'perte'},
+    {positif: 'hausse', negatif: 'baisse'},
+    {positif: 'optimiste', negatif: 'pessimiste'},
+    {positif: 'performance', negatif: 'repli'},
+    {positif: 'positif', negatif: 'negatif'},
+    {positif: 'positive', negatif: 'negative'},
+    {positif: 'progres', negatif: 'recul'},
+    {positif: 'progresse', negatif: 'devisse'},
+    {positif: 'rapide', negatif: 'lent'},
+    {positif: 'accelere', negatif: 'ralentit'},
+    {positif: 'rehausse', negatif: 'rabaisse'},
+    {positif: 'remarquable', negatif: 'mediocre'},
+    {positif: 'renforce', negatif: 'degrade'},
+    {positif: 'repond', negatif: 'decoit'},
+    {positif: 'reprise', negatif: 'rechute'},
+    {positif: 'solide', negatif: 'fragile'},
+    {positif: 'soutenu', negatif: 'ralenti'},
+    {positif: 'stabilite', negatif: 'volatilite'}
+  ];
+
+  private static SCORE_REGEXP: Array<{ positif: RegExp, negatif: RegExp }>;
+
   constructor(private http: HttpClient, private localStorageService: LocalStorageService) {
+    AbcBourseService.SCORE_REGEXP = AbcBourseService.SCORE.map(mots => {
+      return {
+        positif: new RegExp(` ${mots.positif}[es]? `, 'gm'),
+        negatif: new RegExp(` ${mots.negatif}[es]? `, 'gm'),
+      };
+    });
   }
 
   public chargerInformationsTicker(ticker: string): Observable<DTOInformationsTickerABCBourse> {
@@ -379,5 +419,67 @@ export class AbcBourseService {
 
   public static urlCotation(ticker?: string) {
     return `https://www.abcbourse.com/cotation/${ticker}p`;
+  }
+
+  public chargerActualitesAvecScore(): Observable<Array<DTOActualitesScoreABCBourse>> {
+    return new Observable(observer => {
+      this.http.get(`/abcbourse/marches/actualites-des-marches_0`, {
+        headers: AbcBourseService.HEADERS,
+        responseType: 'text'
+      }).subscribe({
+        error: httpErrorResponse => {
+          observer.error(httpErrorResponse);
+          observer.complete();
+        },
+        next: html => {
+          observer.next(this.parseAndMapActualites(html));
+          observer.complete();
+        }
+      });
+    });
+  }
+
+  private parseAndMapActualites(html: string): Array<DTOActualitesScoreABCBourse> {
+    const resultat: Array<DTOActualitesScoreABCBourse> = [];
+    const document = new DOMParser().parseFromString(html, 'text/html');
+    const elTBody = document.querySelector('#tabQuotes > tbody');
+    if (elTBody) {
+      const elTRs = elTBody.querySelectorAll('tr');
+      elTRs.forEach(elTR => {
+        const elTD = elTR.querySelector('td:nth-child(1)');
+        if (elTD) {
+          const elA = elTR.querySelector('a');
+          const elSpan = elTR.querySelector('span.n12');
+          if (elA && elSpan) {
+            const date = elSpan.innerHTML.trim();
+            const titre = elA.innerText.trim();
+            const pathname = `/marches${elA.pathname}`;
+            const score = this.calculerScore(titre);
+            resultat.push({date, titre, pathname, score});
+          }
+        }
+      });
+    }
+    return resultat;
+  }
+
+  private calculerScore(titre: string): number {
+    let score = 0;
+    const titreSansAccent = titre.normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+    const titreNettoye = titreSansAccent
+      .replace(/[^\w]/g, ' ')
+      .trim()
+      .toLowerCase();
+    const titreNormalise = ` ${titreNettoye} `;
+    AbcBourseService.SCORE_REGEXP.forEach(scoreRegexp => {
+      if (scoreRegexp.negatif.test(titreNormalise)) {
+        score--;
+      }
+      if (scoreRegexp.positif.test(titreNormalise)) {
+        score++;
+      }
+    });
+    return score;
   }
 }
