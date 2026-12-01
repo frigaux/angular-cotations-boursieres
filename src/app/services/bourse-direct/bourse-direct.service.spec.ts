@@ -6,7 +6,7 @@ import {TranslateModule} from '@ngx-translate/core';
 import {BoursoramaService} from '../boursorama/boursorama.service';
 import {VALEUR} from '../jdd/jdd-valeurs.dataset';
 import {firstValueFrom} from 'rxjs';
-import {DTOCotations} from '../yahoo/dto-cotations.interface';
+import {DTOCotations} from './dto-cotations.interface';
 
 describe('BourseDirectService', () => {
   let service: BourseDirectService;
