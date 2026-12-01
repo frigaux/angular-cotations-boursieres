@@ -28,6 +28,9 @@ import {
 import {Subscription} from 'rxjs';
 import {DialogActualitesComponent} from '../cours/dialog-actualites/dialog-actualites.component';
 import {KeepAwake} from '@capacitor-community/keep-awake';
+import {LocalStorageService} from '../../services/local-storage/local-storage.service';
+import {LocalStorable} from '../../services/local-storage/local-storable.enum';
+import {DTOIdentiteTickerAbcbourse} from '../../services/abc-bourse/dto-identite-ticker-abcbourse';
 
 @Component({
   selector: 'app-boursicotage',
@@ -79,12 +82,15 @@ export class BoursicotageComponent implements OnInit, OnDestroy {
   private valeurByTicker?: Map<string, DTOValeur>;
   private idInterval?: any;
   private subscriptions: Array<Subscription> = [];
+  private abcBourseByTicker?: any;
 
   constructor(private portefeuillesService: PortefeuillesService,
               private valeursService: ValeursService,
               private coursService: CoursService,
-              private bourseDirectService: BourseDirectService) {
+              private bourseDirectService: BourseDirectService,
+              private localStorageService: LocalStorageService) {
     this.subscriptions.push(valeursService.onUpdateAchats(achatsTickers => this.majListesCotations(achatsTickers)));
+    this.abcBourseByTicker = this.localStorageService.chargerDTOs(LocalStorable.DTOIdentiteTickerAbcbourse);
   }
 
   ngOnInit(): void {
@@ -116,7 +122,8 @@ export class BoursicotageComponent implements OnInit, OnDestroy {
     EtapeValeurUtil.filtrerParEtape(achats, etape)
       .forEach(achats => {
         achats.achats.forEach(achat => {
-          resultat.push(new CotationsDecorees(this.valeurByTicker!.get(achats.ticker)!, achat));
+          const dto: DTOIdentiteTickerAbcbourse = this.abcBourseByTicker[achats.ticker];
+          resultat.push(new CotationsDecorees(this.valeurByTicker!.get(achats.ticker)!, dto, achat));
         })
       });
     return resultat;
@@ -142,7 +149,8 @@ export class BoursicotageComponent implements OnInit, OnDestroy {
         liste.forEach(cours => coursByTicker!.set(cours.ticker, cours));
         this.cotationsPortefeuille = this.portefeuille?.tickers
           .map(ticker => {
-            const cotationsDecorees = new CotationsDecorees(this.valeurByTicker!.get(ticker)!);
+            const dto: DTOIdentiteTickerAbcbourse = this.abcBourseByTicker[ticker];
+            const cotationsDecorees = new CotationsDecorees(this.valeurByTicker!.get(ticker)!, dto);
             cotationsDecorees.cours = coursByTicker.get(cotationsDecorees.valeur.ticker)
             return cotationsDecorees;
           });

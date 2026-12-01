@@ -13,9 +13,6 @@ import {BoursicotageComponent} from '../boursicotage.component';
 import {LocalNotifications} from '@capacitor/local-notifications';
 import {Capacitor} from '@capacitor/core';
 import {BoursoramaService} from '../../../services/boursorama/boursorama.service';
-import {LocalStorable} from '../../../services/local-storage/local-storable.enum';
-import {LocalStorageService} from '../../../services/local-storage/local-storage.service';
-import {DialogAproposComponent} from '../../cours/dialog-apropos/dialog-apropos.component';
 
 @Component({
   selector: 'app-tableau-cotations',
@@ -28,8 +25,7 @@ import {DialogAproposComponent} from '../../cours/dialog-apropos/dialog-apropos.
     InputNumber,
     JaugeComponent,
     NgClass,
-    Tooltip,
-    DialogAproposComponent
+    Tooltip
   ],
   templateUrl: './tableau-cotations.component.html',
   styleUrl: './tableau-cotations.component.sass',
@@ -54,7 +50,6 @@ export class TableauCotationsComponent {
   protected etape?: EtapeValeur;
   protected seuilVariation?: number;
   protected tailleReduite: boolean = false;
-  protected abcBourseByTicker?: any;
   protected readonly BoursicotageComponent = BoursicotageComponent;
   protected readonly BoursoramaService = BoursoramaService;
 
@@ -64,9 +59,7 @@ export class TableauCotationsComponent {
 
   constructor(private translateService: TranslateService,
               private datepipe: DatePipe,
-              private percentPipe: PercentPipe,
-              private localStorageService: LocalStorageService) {
-    this.abcBourseByTicker = this.localStorageService.chargerDTOs(LocalStorable.DTOIdentiteTickerAbcbourse);
+              private percentPipe: PercentPipe) {
   }
 
   private intercepteurDTO(dto: {

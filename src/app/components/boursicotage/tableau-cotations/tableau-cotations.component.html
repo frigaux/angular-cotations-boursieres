@@ -40,9 +40,6 @@
           </td>
           <td class="valeur" (click)="libelleClique.emit(cotation)">
             {{ cotation.valeur.libelle }}
-            @if (abcBourseByTicker.hasOwnProperty(cotation.valeur.ticker)) {
-              <app-dialog-apropos [dto]="{libelle: cotation.valeur.libelle, aPropos: abcBourseByTicker[cotation.valeur.ticker].aPropos}"></app-dialog-apropos>
-            }
           </td>
           <td class="nombre" [ngClass]="{'alerte':cotation.notifierSeuilCours}">
             @if (cotation.cotations.length > 0) {

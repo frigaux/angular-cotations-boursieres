@@ -33,8 +33,11 @@
         <app-informations-ticker [cours]="cours"></app-informations-ticker>
       } @else {
         <div class="ligne">
-          <p-chart type="line" [data]="coursDataChartLine"
-                   [options]="coursOptionsChartLine"/>
+          <div class="colonne">
+            <p-chart type="line" [data]="coursDataChartLine"
+                     [options]="coursOptionsChartLine"/>
+            <span [innerHTML]="cotationsDecorees.aPropos"></span>
+          </div>
           <app-charts [cours]="cours"></app-charts>
         </div>
       }
