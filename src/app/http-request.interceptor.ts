@@ -20,8 +20,7 @@ export const httpRequestInterceptor: HttpInterceptorFn = (req, next) => {
 
 function isRequeteProxy(pathname: string): boolean {
   return pathname.startsWith('/abcbourse') || pathname.startsWith('/boursorama')
-    || pathname.startsWith('/zonebourse') || pathname.startsWith('/yahoo')
-    || pathname.startsWith('/boursedirect');
+    || pathname.startsWith('/yahoo') || pathname.startsWith('/boursedirect');
 }
 
 function makeProxyCall(req: HttpRequest<unknown>, next: (req: HttpRequest<unknown>) => Observable<HttpEvent<unknown>>) {
