@@ -4,7 +4,6 @@ import {DTOCotations} from '../../services/bourse-direct/dto-cotations.interface
 import {DTOCoursAvecListeAllege} from '../../services/cours/dto-cours-avec-liste-allege.interface';
 import {EtapeValeurUtil} from '../valeurs/achats-valeur/etape-valeur-util.class';
 import {EtapeValeur} from '../valeurs/achats-valeur/etape-valeur.enum';
-import {DTOInformationsTickerABCBourse} from '../../services/abc-bourse/dto-informations-ticker-abc-bourse.class';
 import {DTOIdentiteTickerAbcbourse} from '../../services/abc-bourse/dto-identite-ticker-abcbourse';
 
 export class CotationsDecorees {

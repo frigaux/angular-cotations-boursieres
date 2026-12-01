@@ -368,7 +368,7 @@ export class AbcBourseService {
     for (const elP of elPaPropos) {
       const str = elP.innerText.trim();
       if (str) {
-        resultat += str + '<br>';
+        resultat += `<p>${str}</p>`;
       }
       if (!str && resultat) {
         break;
