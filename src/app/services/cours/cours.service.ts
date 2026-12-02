@@ -71,7 +71,7 @@ export class CoursService {
 
   public chargerCoursTickerWithLimit(ticker: string, limit: number): Observable<DTOCoursTickerAllege[]> {
     return this.http.get<DTOCoursTickerAllege[]>(
-      `/bourse/cours/${ticker}/${limit}`
+      `/bourse/cours/allege/${ticker}/${limit}`
     );
   }
 
@@ -79,7 +79,7 @@ export class CoursService {
     if (tickers.size > 0) {
       const liste: string = (Array.from(tickers)).reduce((t1, t2) => t1 + ',' + t2);
       return this.http.get<DTOCoursAvecListeAllege[]>(
-        `/bourse/cours/tickers/${limit}?tickers=${liste}`
+        `/bourse/cours/allege/tickers/${limit}?tickers=${liste}`
       );
     } else {
       return of([]);

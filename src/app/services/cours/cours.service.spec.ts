@@ -77,7 +77,7 @@ describe('CoursService', () => {
     // bouchonnage de la ressource HTTP
     httpTesting.expectOne({
       method: 'GET',
-      url: '/bourse/cours/GLE/2',
+      url: '/bourse/cours/allege/GLE/2',
     }).flush(LISTE_COURS_TICKER_ALLEGE);
     expect(await promiseCours).toEqual(LISTE_COURS_TICKER_ALLEGE);
     // vérification qu'il n'y a pas de requêtes en attente
@@ -98,7 +98,7 @@ describe('CoursService', () => {
     // bouchonnage de la ressource HTTP
     httpTesting.expectOne({
       method: 'GET',
-      url: '/bourse/cours/tickers/4?tickers=GLE,BNP',
+      url: '/bourse/cours/allege/tickers/4?tickers=GLE,BNP',
     }).flush(LISTE_COURS_AVEC_LISTE_ALLEGEE);
     expect(await promiseCours).toEqual(LISTE_COURS_AVEC_LISTE_ALLEGEE);
     // vérification qu'il n'y a pas de requêtes en attente
