@@ -49,7 +49,7 @@ export class DetailsValeurComponent {
       const valeur = this.valeur;
       this.loading = true;
       this.coursService.chargerCoursTicker(valeur.ticker).subscribe(dto => {
-        this.coursService.chargerCoursTickerWithLimit(valeur.ticker, 300).subscribe(coursAlleges => {
+        this.coursService.chargerCoursTickerAllegeWithLimit(valeur.ticker, 300).subscribe(coursAlleges => {
           this.cours = Cours.fromDTOCoursTicker(valeur.ticker, valeur.libelle, dto, coursAlleges);
           this.loading = false;
         })

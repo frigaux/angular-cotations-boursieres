@@ -167,7 +167,7 @@ export class PortefeuillesComponent implements OnInit, OnDestroy {
     this.portefeuillesAvecCours = this.chargerPortefeuilles();
     const portefeuilleAvecCours: PortefeuilleAvecCours = this.portefeuillesAvecCours[this.idxPortefeuilleCourant];
     this.loading = true;
-    this.coursService.chargerCoursTickersWithLimit(new Set(portefeuilleAvecCours.portefeuille.tickers), 300)
+    this.coursService.chargerCoursTickersAllegeWithLimit(new Set(portefeuilleAvecCours.portefeuille.tickers), 300)
       .subscribe(liste => {
         this.listeCours = liste;
         this.definirCoursPortefeuilleCourant();

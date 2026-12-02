@@ -14,7 +14,7 @@ describe('ValeursComponent', () => {
   let fixture: ComponentFixture<ValeursComponent>;
 
   const mockValeursService = jasmine.createSpyObj('ValeursService', ['chargerValeurs']);
-  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTicker', 'chargerCoursTickerWithLimit']);
+  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTicker', 'chargerCoursTickerAllegeWithLimit']);
 
   beforeEach(async () => {
     TestBed.configureTestingModule({

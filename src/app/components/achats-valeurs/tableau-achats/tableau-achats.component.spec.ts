@@ -8,7 +8,7 @@ describe('TableauAchatsComponent', () => {
   let component: TableauAchatsComponent;
   let fixture: ComponentFixture<TableauAchatsComponent>;
 
-  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickersWithLimit']);
+  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickersAllegeWithLimit']);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({

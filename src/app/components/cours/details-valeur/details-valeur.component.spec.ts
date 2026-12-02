@@ -14,7 +14,7 @@ describe('DetailsValeurComponent', () => {
   let fixture: ComponentFixture<DetailsValeurComponent>;
 
   const mockAbcBourseService = jasmine.createSpyObj('AbcBourseService', ['chargerInformationsTicker']);
-  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickerWithLimit']);
+  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickerAllegeWithLimit']);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -38,9 +38,9 @@ describe('DetailsValeurComponent', () => {
     expect(component).toBeDefined();
   });
 
-  describe('Given #chargerCoursTickerWithLimit renvoie les cours d\'un ticker', () => {
+  describe('Given #chargerCoursTickerAllegeWithLimit renvoie les cours d\'un ticker', () => {
     beforeEach(() => {
-      mockCoursService.chargerCoursTickerWithLimit.and.returnValue(of(LISTE_COURS_TICKER_ALLEGE));
+      mockCoursService.chargerCoursTickerAllegeWithLimit.and.returnValue(of(LISTE_COURS_TICKER_ALLEGE));
     });
 
     it('Given un cours when le composant est rendu then le <p-panel> et <p-chart> sont rendus', () => {

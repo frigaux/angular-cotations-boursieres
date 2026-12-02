@@ -73,7 +73,20 @@ describe('CoursService', () => {
 
   it('#chargerCoursTickerWithLimit doit renvoyer les n derniers cours pour le ticker', async () => {
     // création d'une promesse sur l'observable qui fait la requête HTTP de récupération des cours
-    const promiseCours: Promise<DTOCoursTickerAllege[]> = firstValueFrom(coursService.chargerCoursTickerWithLimit('GLE', 2));
+    const promiseCours: Promise<DTOCoursTicker[]> = firstValueFrom(coursService.chargerCoursTickerWithLimit('GLE', 2));
+    // bouchonnage de la ressource HTTP
+    httpTesting.expectOne({
+      method: 'GET',
+      url: '/bourse/cours/GLE/2',
+    }).flush([COURS_TICKER]);
+    expect(await promiseCours).toEqual([COURS_TICKER]);
+    // vérification qu'il n'y a pas de requêtes en attente
+    httpTesting.verify();
+  });
+
+  it('#chargerCoursTickerAllegeWithLimit doit renvoyer les n derniers cours pour le ticker', async () => {
+    // création d'une promesse sur l'observable qui fait la requête HTTP de récupération des cours
+    const promiseCours: Promise<DTOCoursTickerAllege[]> = firstValueFrom(coursService.chargerCoursTickerAllegeWithLimit('GLE', 2));
     // bouchonnage de la ressource HTTP
     httpTesting.expectOne({
       method: 'GET',
@@ -86,7 +99,7 @@ describe('CoursService', () => {
 
   it('when #chargerCoursTickersWithLimit appelé sans ticker then doit renvoyer un tableau vide', async () => {
     // création d'une promesse sur l'observable qui fait la requête HTTP de récupération des cours
-    const promiseCours: Promise<DTOCoursAvecListeAllege[]> = firstValueFrom(coursService.chargerCoursTickersWithLimit(new Set([]), 4));
+    const promiseCours: Promise<DTOCoursAvecListeAllege[]> = firstValueFrom(coursService.chargerCoursTickersAllegeWithLimit(new Set([]), 4));
     expect(await promiseCours).toEqual([]);
     // vérification qu'il n'y a pas de requêtes en attente
     httpTesting.verify();
@@ -94,7 +107,7 @@ describe('CoursService', () => {
 
   it('#chargerCoursTickersWithLimit doit renvoyer les n derniers cours pour les tickers', async () => {
     // création d'une promesse sur l'observable qui fait la requête HTTP de récupération des cours
-    const promiseCours: Promise<DTOCoursAvecListeAllege[]> = firstValueFrom(coursService.chargerCoursTickersWithLimit(new Set(['GLE', 'BNP']), 4));
+    const promiseCours: Promise<DTOCoursAvecListeAllege[]> = firstValueFrom(coursService.chargerCoursTickersAllegeWithLimit(new Set(['GLE', 'BNP']), 4));
     // bouchonnage de la ressource HTTP
     httpTesting.expectOne({
       method: 'GET',

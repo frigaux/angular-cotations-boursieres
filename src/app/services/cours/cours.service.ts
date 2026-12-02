@@ -69,13 +69,19 @@ export class CoursService {
     );
   }
 
-  public chargerCoursTickerWithLimit(ticker: string, limit: number): Observable<DTOCoursTickerAllege[]> {
+  public chargerCoursTickerWithLimit(ticker: string, limit: number): Observable<DTOCoursTicker[]> {
+    return this.http.get<DTOCoursTicker[]>(
+      `/bourse/cours/${ticker}/${limit}`
+    );
+  }
+
+  public chargerCoursTickerAllegeWithLimit(ticker: string, limit: number): Observable<DTOCoursTickerAllege[]> {
     return this.http.get<DTOCoursTickerAllege[]>(
       `/bourse/cours/allege/${ticker}/${limit}`
     );
   }
 
-  public chargerCoursTickersWithLimit(tickers: Set<string>, limit: number): Observable<DTOCoursAvecListeAllege[]> {
+  public chargerCoursTickersAllegeWithLimit(tickers: Set<string>, limit: number): Observable<DTOCoursAvecListeAllege[]> {
     if (tickers.size > 0) {
       const liste: string = (Array.from(tickers)).reduce((t1, t2) => t1 + ',' + t2);
       return this.http.get<DTOCoursAvecListeAllege[]>(

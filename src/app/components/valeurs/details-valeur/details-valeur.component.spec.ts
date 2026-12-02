@@ -17,7 +17,7 @@ describe('DetailsValeurComponent', () => {
 
   const cloneACHATS: Function = () => JSON.parse(JSON.stringify(ACHATS));
 
-  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTicker', 'chargerCoursTickerWithLimit']);
+  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTicker', 'chargerCoursTickerAllegeWithLimit']);
   const mockValeursService = jasmine.createSpyObj('ValeursService', ['chargerAchatsTicker', 'enregistrerAchatsTicker', 'onImportAchats']);
 
   beforeEach(async () => {
@@ -44,10 +44,10 @@ describe('DetailsValeurComponent', () => {
     expect(component).toBeDefined();
   });
 
-  describe('Given #chargerCoursTicker et #chargerCoursTickerWithLimit renvoient des cours', () => {
+  describe('Given #chargerCoursTicker et #chargerCoursTickerAllegeWithLimit renvoient des cours', () => {
     beforeEach(() => {
       mockCoursService.chargerCoursTicker.and.returnValue(of(COURS_TICKER));
-      mockCoursService.chargerCoursTickerWithLimit.and.returnValue(of(LISTE_COURS_TICKER_ALLEGE));
+      mockCoursService.chargerCoursTickerAllegeWithLimit.and.returnValue(of(LISTE_COURS_TICKER_ALLEGE));
       mockValeursService.chargerAchatsTicker.and.returnValue(cloneACHATS()[0].achats);
       mockValeursService.enregistrerAchatsTicker.and.returnValue(undefined);
     });

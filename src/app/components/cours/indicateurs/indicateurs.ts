@@ -55,7 +55,7 @@ export class Indicateurs {
       this.moyennesMobiles = dto.moyennesMobiles;
       this.dividendes = dto.dividendes;
       if (!this.coursAlleges) {
-        this.coursService.chargerCoursTickerWithLimit(this.ticker, CoursComponent.NB_JOURS_MAX)
+        this.coursService.chargerCoursTickerAllegeWithLimit(this.ticker, CoursComponent.NB_JOURS_MAX)
           .subscribe(coursAlleges => {
             this.coursAlleges = coursAlleges;
             this.calculerIndicateurs();

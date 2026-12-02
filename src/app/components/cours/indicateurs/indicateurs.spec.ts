@@ -10,7 +10,7 @@ describe('Indicateurs', () => {
   let component: Indicateurs;
   let fixture: ComponentFixture<Indicateurs>;
 
-  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickerWithLimit']);
+  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickerAllegeWithLimit']);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -29,9 +29,9 @@ describe('Indicateurs', () => {
     fixture.detectChanges();
   });
 
-  describe('Given #chargerCoursTickerWithLimit renvoie les cours d\'un ticker', () => {
+  describe('Given #chargerCoursTickerAllegeWithLimit renvoie les cours d\'un ticker', () => {
     beforeEach(() => {
-      mockCoursService.chargerCoursTickerWithLimit.and.returnValue(of(LISTE_COURS_TICKER_ALLEGE));
+      mockCoursService.chargerCoursTickerAllegeWithLimit.and.returnValue(of(LISTE_COURS_TICKER_ALLEGE));
     });
 
     it('should create', () => {

@@ -81,7 +81,7 @@ export class TableauOrdresVentesComponent {
   private recupererCours() {
     const tickers = new Set(this.achatValeurDecores!.map(achat => achat.valeur.ticker));
     this.totauxClotures = 0;
-    this.coursService.chargerCoursTickersWithLimit(tickers, 1)
+    this.coursService.chargerCoursTickersAllegeWithLimit(tickers, 1)
       .subscribe(liste => {
           liste.forEach(cours => {
             const achats: Array<AchatValeurDecore> = this.achatValeurDecores!.filter(achat => achat.valeur.ticker === cours.ticker);

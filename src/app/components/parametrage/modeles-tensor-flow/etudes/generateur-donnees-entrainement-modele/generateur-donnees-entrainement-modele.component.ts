@@ -65,7 +65,7 @@ export class GenerateurDonneesEntrainementModeleComponent implements OnInit {
     this.valeursService.chargerValeurs().subscribe(valeurs => {
       const valeurByTicker = new Map<string, DTOValeur>();
       valeurs.forEach(valeur => valeurByTicker.set(valeur.ticker, valeur));
-      this.coursService.chargerCoursTickersWithLimit(new Set(valeurByTicker.keys()), 300)
+      this.coursService.chargerCoursTickersAllegeWithLimit(new Set(valeurByTicker.keys()), 300)
         .subscribe(liste => {
           const donnees = liste
             .map(dto => new DonneesCoursVagues(valeurByTicker.get(dto.ticker)!, dto.cours.reverse()))

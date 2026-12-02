@@ -14,7 +14,7 @@ describe('GenerateurDonneesEntrainementModeleComponent', () => {
   let fixture: ComponentFixture<GenerateurDonneesEntrainementModeleComponent>;
 
   const mockValeursService = jasmine.createSpyObj('ValeursService', ['chargerValeurs']);
-  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickersWithLimit']);
+  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickersAllegeWithLimit']);
 
   const cloneCOURS: Function = () => JSON.parse(JSON.stringify(LISTE_COURS_AVEC_LISTE_ALLEGEE));
 
@@ -36,7 +36,7 @@ describe('GenerateurDonneesEntrainementModeleComponent', () => {
     component = fixture.componentInstance;
 
     mockValeursService.chargerValeurs.and.returnValue(of(VALEURS));
-    mockCoursService.chargerCoursTickersWithLimit.and.returnValue(of(cloneCOURS));
+    mockCoursService.chargerCoursTickersAllegeWithLimit.and.returnValue(of(cloneCOURS));
 
     fixture.detectChanges();
   });

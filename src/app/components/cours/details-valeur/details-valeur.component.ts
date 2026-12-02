@@ -51,7 +51,7 @@ export class DetailsValeurComponent {
     if (dto) {
       this.dto = dto;
       this.loading = true;
-      this.coursService.chargerCoursTickerWithLimit(dto.cours.ticker, CoursComponent.NB_JOURS_MAX)
+      this.coursService.chargerCoursTickerAllegeWithLimit(dto.cours.ticker, CoursComponent.NB_JOURS_MAX)
         .subscribe(coursAlleges => {
           dto.cours.coursAlleges = coursAlleges;
           this.loading = false;

@@ -27,7 +27,7 @@ describe('PortefeuillesComponent', () => {
 
   const mockPortefeuillesService = jasmine.createSpyObj('PortefeuillesService', ['charger', 'onUpdate', 'indexPortefeuilleParDefaut']);
   const mockValeursService = jasmine.createSpyObj('ValeursService', ['chargerValeurs', 'chargerAchatsByTicker', 'chargerAchatsTicker', 'onUpdateAchats', 'chargerAchats']);
-  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickersWithLimit']);
+  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickersAllegeWithLimit']);
   const mockAbcBourseService = jasmine.createSpyObj('AbcBourseService', ['chargerActualites']);
   const mockBoursoramaService = jasmine.createSpyObj('BoursoramaService', ['chargerCoursTicker']);
   const mockParametrageService = jasmine.createSpyObj('ParametrageService', ['chargerUrlSauvegardeRestauration', 'sauvegarder', 'restaurer']);
@@ -78,7 +78,7 @@ describe('PortefeuillesComponent', () => {
       mockValeursService.chargerAchatsByTicker.and.returnValue(achatsByTicker);
       mockValeursService.chargerAchatsTicker.and.returnValue(ACHATS[0].achats);
       mockValeursService.chargerAchats.and.returnValue([ACHATS[0]]);
-      mockCoursService.chargerCoursTickersWithLimit.and.returnValue(of(LISTE_COURS_AVEC_LISTE_ALLEGEE));
+      mockCoursService.chargerCoursTickersAllegeWithLimit.and.returnValue(of(LISTE_COURS_AVEC_LISTE_ALLEGEE));
       mockDividendesService.chargerMapByTicker.and.returnValue(DIVIDENDES_BY_TICKER);
     });
 

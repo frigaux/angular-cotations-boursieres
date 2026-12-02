@@ -19,7 +19,7 @@ describe('AchatsValeursComponent', () => {
   const cloneACHATS: Function = () => JSON.parse(JSON.stringify(ACHATS));
 
   const mockValeursService = jasmine.createSpyObj('ValeursService', ['onUpdateAchats', 'onImportAchats', 'chargerValeurs', 'chargerAchats', 'enregistrerAchatsTicker', 'chargerAchatsTicker']);
-  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickersWithLimit']);
+  const mockCoursService = jasmine.createSpyObj('CoursService', ['chargerCoursTickersAllegeWithLimit']);
   const mockBoursoramaService = jasmine.createSpyObj('BoursoramaService', ['chargerCoursTickers']);
   const mockDividendesService = jasmine.createSpyObj('DividendesService', ['chargerMapByTicker']);
 
@@ -57,7 +57,7 @@ describe('AchatsValeursComponent', () => {
       mockValeursService.chargerValeurs.and.returnValue(of(VALEURS));
       mockValeursService.chargerAchats.and.returnValue(cloneACHATS());
       mockValeursService.chargerAchatsTicker.and.returnValue(cloneACHATS()[1].achats);
-      mockCoursService.chargerCoursTickersWithLimit.and.returnValue(of(LISTE_COURS_AVEC_LISTE_ALLEGEE));
+      mockCoursService.chargerCoursTickersAllegeWithLimit.and.returnValue(of(LISTE_COURS_AVEC_LISTE_ALLEGEE));
       mockBoursoramaService.chargerCoursTickers.and.returnValue(of([COURS_GLE, COURS_BNP]));
       mockDividendesService.chargerMapByTicker.and.returnValue(DIVIDENDES_BY_TICKER);
     });
