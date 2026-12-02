@@ -740,6 +740,10 @@
             "PREDICTIONS": "Prédictions réussies (avec/sans argMax) et répartition avec argMax"
           }
         }
+      },
+      "STATISTIQUES_MOYENNES_MOBILES": {
+        "SELECTEUR_VALEURS": "Valeur",
+        "LISTE_MOYENNES_MOBILES": "Moyennes mobiles"
       }
     }
   },

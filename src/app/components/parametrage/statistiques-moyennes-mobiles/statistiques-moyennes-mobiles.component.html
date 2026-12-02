@@ -1,1 +1,35 @@
-<p>statistiques-moyennes-mobiles works!</p>
+<app-loader [affiche]="loading" [configuration]="[
+  {marginLeft: '0', marginTop: '1rem', height: '3rem', width: '100%'}
+]"></app-loader>
+
+@if (!loading) {
+  <div class="conteneur">
+    <div class="ligne">
+      <p-select [options]="valeurs" optionLabel="libelle"
+                [filter]="true" filterBy="libelle"
+                placeholder="{{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.SELECTEUR_VALEURS' | translate }}"
+                (onChange)="valeurSelectionnee($event)"/>
+      <input type="text" pInputText [(ngModel)]="saisieMM"
+             placeholder="{{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.LISTE_MOYENNES_MOBILES' | translate }}"
+             (change)="moyennesMobilesModifiees($event)"/>
+    </div>
+    @if (donnees) {
+      <table>
+        <thead>
+          @for (moyenneMobile of moyennesMobiles; track moyenneMobile) {
+            <th>{{ moyenneMobile }}</th>
+          }
+        </thead>
+        <tbody>
+          @for (ligne of donnees; track ligne) {
+            <tr>
+              @for (cellule of ligne; track cellule) {
+                <td>{{ cellule }}</td>
+              }
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+}

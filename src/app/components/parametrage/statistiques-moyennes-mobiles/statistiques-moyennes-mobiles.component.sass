@@ -1,0 +1,30 @@
+.conteneur
+  .ligne
+    display: flex
+    flex-direction: row
+    align-items: center
+
+    input
+      margin-left: 1rem
+
+  table
+    margin-top: 1rem
+    border-collapse: collapse
+
+    th, td
+      padding: 0 0.25rem
+      text-align: center
+
+    thead
+      th
+        background-color: white
+        font-weight: bold
+        border-bottom: 1px solid var(--p-tabs-tablist-border-color)
+        width: 3rem
+
+    tbody
+      tr:hover
+        background-color: white
+
+      td
+        border-bottom: 1px solid var(--p-datatable-body-cell-border-color)
