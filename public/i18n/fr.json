@@ -16,7 +16,8 @@
     "CLASSIFICATION_SUPERVISEE_CONVOLUTIVE": "Classification supervisée convolutive",
     "GENERATEUR_DONNEES_ENTRAINEMENT_MODELE": "Générateur de données d'entrainement pour du ML",
     "ENTRAINEMENT_MODELE_REGRESSION_SUPERVISEE": "Entrainement du modèle par régression supervisée",
-    "ENTRAINEMENT_MODELE_CLASSIFICATION_SUPERVISEE": "Entrainement du modèle par classification supervisée"
+    "ENTRAINEMENT_MODELE_CLASSIFICATION_SUPERVISEE": "Entrainement du modèle par classification supervisée",
+    "STATISTIQUES_MOYENNES_MOBILES": "Statistiques moyennes mobiles"
   },
   "COMPOSANTS": {
     "COMMUN": {
@@ -57,7 +58,8 @@
             "ENTRAINEMENT_MODELE_REGRESSION_SUPERVISEE": "Entrainement du modèle par régression supervisée",
             "ENTRAINEMENT_MODELE_CLASSIFICATION_SUPERVISEE": "Entrainement du modèle par classification supervisée"
           }
-        }
+        },
+        "STATISTIQUES_MOYENNES_MOBILES": "Statistiques moyennes mobiles"
       }
     },
     "VALEURS": {

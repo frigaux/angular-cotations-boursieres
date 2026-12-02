@@ -1,6 +1,6 @@
 import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import {DernieresExecutionsBatchs} from './dernieres-executions-batchs.component';
+import {DernieresExecutionsBatchsComponent} from './dernieres-executions-batchs.component';
 import {BatchService} from '../../../services/batch/batch.service';
 import {TranslateModule} from '@ngx-translate/core';
 import {provideAnimations} from '@angular/platform-browser/animations';
@@ -9,16 +9,16 @@ import {DTO_BATCHS} from '../../../services/jdd/jdd-batch.dataset';
 import {By} from '@angular/platform-browser';
 import {DebugElement} from '@angular/core';
 
-describe('DernieresExecutionsBatchs', () => {
-  let component: DernieresExecutionsBatchs;
-  let fixture: ComponentFixture<DernieresExecutionsBatchs>;
+describe('DernieresExecutionsBatchsComponent', () => {
+  let component: DernieresExecutionsBatchsComponent;
+  let fixture: ComponentFixture<DernieresExecutionsBatchsComponent>;
 
   const mockBatchService = jasmine.createSpyObj('BatchService', ['chargerDernieresExecutions']);
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
-        DernieresExecutionsBatchs,
+        DernieresExecutionsBatchsComponent,
         TranslateModule.forRoot({})
       ],
       providers: [
@@ -27,7 +27,7 @@ describe('DernieresExecutionsBatchs', () => {
       ]
     }).compileComponents();
 
-    fixture = TestBed.createComponent(DernieresExecutionsBatchs);
+    fixture = TestBed.createComponent(DernieresExecutionsBatchsComponent);
     component = fixture.componentInstance;
   });
 

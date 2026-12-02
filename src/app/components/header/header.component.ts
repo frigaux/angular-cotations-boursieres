@@ -90,6 +90,11 @@ export class HeaderComponent implements OnDestroy {
           icon: 'pi pi-book'
         },
         {
+          label: translateService.instant('COMPOSANTS.HEADER.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES'),
+          routerLink: 'statistiques-moyennes-mobiles',
+          icon: 'pi pi-search'
+        },
+        {
           label: translateService.instant('COMPOSANTS.HEADER.PARAMETRAGE.SOUS_MENU_ML'),
           icon: 'pi pi-microchip-ai',
           items: [

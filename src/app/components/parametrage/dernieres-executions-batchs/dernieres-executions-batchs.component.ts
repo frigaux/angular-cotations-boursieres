@@ -14,7 +14,7 @@ import {DatePipe, NgClass} from '@angular/common';
   templateUrl: './dernieres-executions-batchs.component.html',
   styleUrl: './dernieres-executions-batchs.component.sass',
 })
-export class DernieresExecutionsBatchs implements OnInit {
+export class DernieresExecutionsBatchsComponent implements OnInit {
   // données pour la vue
   loading: boolean = true;
   jobInstances?: DTOJobInstance[];

@@ -1,5 +1,8 @@
 import {Routes} from '@angular/router';
 import {authentificationGuard} from './authentification.guard';
+import {
+  StatistiquesMoyennesMobilesComponent
+} from './components/parametrage/statistiques-moyennes-mobiles/statistiques-moyennes-mobiles.component';
 
 export const routes: Routes = [
   {
@@ -93,7 +96,7 @@ export const routes: Routes = [
     loadComponent: () =>
       import(
         './components/parametrage/dernieres-executions-batchs/dernieres-executions-batchs.component'
-        ).then((m) => m.DernieresExecutionsBatchs),
+        ).then((m) => m.DernieresExecutionsBatchsComponent),
     canActivate: [authentificationGuard]
   },
   {
@@ -134,6 +137,14 @@ export const routes: Routes = [
       import(
         './components/parametrage/modeles-tensor-flow/etudes/entrainement-modele-classification-supervisee/entrainement-modele-classification-supervisee.component'
         ).then((m) => m.EntrainementModeleClassificationSuperviseeComponent),
+    canActivate: [authentificationGuard]
+  },
+  {
+    path: 'statistiques-moyennes-mobiles',
+    loadComponent: () =>
+      import(
+        './components/parametrage/statistiques-moyennes-mobiles/statistiques-moyennes-mobiles.component'
+        ).then((m) => m.StatistiquesMoyennesMobilesComponent),
     canActivate: [authentificationGuard]
   },
   {path: '**', redirectTo: '/authentification'}
