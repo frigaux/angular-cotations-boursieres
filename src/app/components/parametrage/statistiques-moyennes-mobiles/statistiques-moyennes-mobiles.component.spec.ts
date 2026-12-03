@@ -24,4 +24,6 @@ describe('StatistiquesMoyennesMobilesComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  // TODO
 });
