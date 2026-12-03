@@ -1,6 +1,7 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import {ComponentFixture, TestBed} from '@angular/core/testing';
 
-import { StatistiquesMoyennesMobilesComponent } from './statistiques-moyennes-mobiles.component';
+import {StatistiquesMoyennesMobilesComponent} from './statistiques-moyennes-mobiles.component';
+import {TranslateModule} from '@ngx-translate/core';
 
 describe('StatistiquesMoyennesMobilesComponent', () => {
   let component: StatistiquesMoyennesMobilesComponent;
@@ -8,9 +9,12 @@ describe('StatistiquesMoyennesMobilesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [StatistiquesMoyennesMobilesComponent]
+      imports: [
+        StatistiquesMoyennesMobilesComponent,
+        TranslateModule.forRoot({})
+      ],
     })
-    .compileComponents();
+      .compileComponents();
 
     fixture = TestBed.createComponent(StatistiquesMoyennesMobilesComponent);
     component = fixture.componentInstance;

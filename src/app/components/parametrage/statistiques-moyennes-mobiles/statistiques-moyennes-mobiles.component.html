@@ -2,16 +2,37 @@
   {marginLeft: '0', marginTop: '1rem', height: '3rem', width: '100%'}
 ]"></app-loader>
 
+<p-toast />
+
 @if (!loading) {
   <div class="conteneur">
     <div class="ligne">
-      <p-select [options]="valeurs" optionLabel="libelle"
-                [filter]="true" filterBy="libelle"
-                placeholder="{{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.SELECTEUR_VALEURS' | translate }}"
-                (onChange)="valeurSelectionnee($event)"/>
+      <p-floatlabel>
+        <p-select inputId="portefeuille" #selectPortefeuille
+                  [options]="portefeuilles" optionLabel="nom"
+                  style="width: 10rem; text-align: left;"
+                  (onChange)="chargerPortefeuille($event); selectPortefeuille.clear()"/>
+        <label
+          for="portefeuille">{{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.PORTEFEUILLE' | translate }}</label>
+      </p-floatlabel>
+      <p-floatlabel>
+        <p-select inputId="valeur" #selectValeur
+                  [options]="valeurs" optionLabel="libelle"
+                  [filter]="true" filterBy="libelle"
+                  style="width: 10rem; text-align: left;"
+                  (onChange)="chargerValeur($event); selectValeur.clear()"/>
+        <label for="valeur">
+          {{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.VALEUR' | translate }}
+        </label>
+      </p-floatlabel>
       <input type="text" pInputText [(ngModel)]="saisieMM"
              placeholder="{{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.LISTE_MOYENNES_MOBILES' | translate }}"
              (change)="moyennesMobilesModifiees($event)"/>
+    </div>
+    <div class="ligne">
+      @for (valeur of valeursSelectionnees; track valeur.ticker) {
+        <span class="etiquette" [pTooltip]="valeur.libelle">{{ valeur.ticker }}</span>
+      }
     </div>
     @if (lignes) {
       <table>
@@ -26,7 +47,7 @@
         </tr>
         <tr>
           @for (moyenneMobile of moyennesMobiles; track moyenneMobile) {
-            <th>{{ moyenneMobile }}</th>
+            <th class="moyenne-mobile">{{ moyenneMobile }}</th>
           }
           <th>+</th>
           <th>%+</th>
@@ -35,11 +56,10 @@
         </tr>
         </thead>
         <tbody>
-          @for (ligne of lignes; track ligne) {
-            <tr
-              [ngClass]="{'positif': ligne.nbPositif >= ligne.nbNegatif, 'negatif': ligne.nbPositif < ligne.nbNegatif}">
-              @for (mm of ligne.moyennesMobiles; track mm) {
-                <td>{{ mm }}</td>
+          @for (ligne of lignes; track ligne.moyennesMobiles) {
+            <tr [class]="styleLigne(ligne)">
+              @for (mm of ligne.moyennesMobiles; track $index) {
+                <td class="moyenne-mobile">{{ mm }}</td>
               }
               <td>{{ ligne.nbPositif }}</td>
               <td>{{ ligne.moyennePositif | percent:'1.2-2' }}</td>

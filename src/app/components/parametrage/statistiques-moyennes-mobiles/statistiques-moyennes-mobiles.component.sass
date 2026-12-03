@@ -3,22 +3,29 @@
     display: flex
     flex-direction: row
     align-items: center
+    flex-wrap: wrap
 
-    input
+    &:first-child
+      margin-top: 1.5rem
+
+    p-floatlabel:not(:first-child), input
       margin-left: 1rem
+
+    .etiquette
+      display: inline-block
+      margin: 0.5rem 0.25rem 0 0.25rem
+      background-color: var(--p-violet-500)
+      font-weight: bold
+      padding: 0 0.25rem
+      border-radius: 0.25rem
+
+      &:first-child
+        margin-left: 0
 
   table
     margin-top: 1rem
-    border-collapse: collapse
-
-    th, td
-      padding: 0 0.25rem
 
     thead
-      th
-        font-weight: bold
-        border-bottom: 1px solid var(--p-tabs-tablist-border-color)
-
       tr:nth-child(1)
         th:nth-child(1)
           background-color: var(--p-blue-200)
@@ -27,28 +34,31 @@
           background-color: var(--p-blue-300)
 
       tr:nth-child(2)
-        th:nth-child(n-4)
+        th.moyenne-mobile
           background-color: var(--p-blue-200)
           text-align: center
           width: 3rem
 
-        th:nth-child(n+6)
+        th:not(.moyenne-mobile)
           background-color: var(--p-blue-300)
           text-align: right
           width: 5rem
 
     tbody
       .positif
-        background-color: var(--p-green-300)
+        background-color: var(--p-green-200)
+
+      .tres_positif
+        background-color: var(--p-green-400)
 
       .negatif
-        background-color: var(--p-red-300)
+        background-color: var(--p-red-200)
 
-      td
-        border-bottom: 1px solid var(--p-datatable-body-cell-border-color)
+      .tres_negatif
+        background-color: var(--p-red-400)
 
-      td:nth-child(n-4)
+      td.moyenne-mobile
         text-align: center
 
-      td:nth-child(n+6)
+      td:not(.moyenne-mobile)
         text-align: right

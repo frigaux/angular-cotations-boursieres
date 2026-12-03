@@ -3,13 +3,19 @@ import {Select, SelectChangeEvent} from 'primeng/select';
 import {ValeursService} from '../../../services/valeurs/valeurs.service';
 import {DTOValeur} from '../../../services/valeurs/dto-valeur.interface';
 import {LoaderComponent} from '../../loader/loader.component';
-import {TranslatePipe} from '@ngx-translate/core';
+import {TranslatePipe, TranslateService} from '@ngx-translate/core';
 import {InputText} from 'primeng/inputtext';
 import {FormsModule} from '@angular/forms';
 import {CoursService} from '../../../services/cours/cours.service';
 import {DTOCoursTicker} from '../../../services/cours/dto-cours-ticker.interface';
-import {NgClass, PercentPipe} from '@angular/common';
+import {PercentPipe} from '@angular/common';
 import {Ligne} from './ligne.interface';
+import {PortefeuillesService} from '../../../services/portefeuilles/portefeuilles.service';
+import {DTOPortefeuille} from '../../../services/portefeuilles/dto-portefeuille.interface';
+import {FloatLabel} from 'primeng/floatlabel';
+import {Tooltip} from 'primeng/tooltip';
+import {Toast} from 'primeng/toast';
+import {MessageService} from 'primeng/api';
 
 @Component({
   selector: 'app-statistiques-moyennes-mobiles',
@@ -20,61 +26,77 @@ import {Ligne} from './ligne.interface';
     InputText,
     FormsModule,
     PercentPipe,
-    NgClass
+    FloatLabel,
+    Tooltip,
+    Toast
   ],
+  providers: [MessageService],
   templateUrl: './statistiques-moyennes-mobiles.component.html',
   styleUrl: './statistiques-moyennes-mobiles.component.sass',
 })
 export class StatistiquesMoyennesMobilesComponent implements OnInit {
+  private static readonly NB_COURS_MAX = 100;
+
   // chargement des valeurs
   protected loading: boolean = true;
 
-  // données pour la vue
+  // formulaire
+  protected portefeuilles?: Array<DTOPortefeuille>;
   protected valeurs?: DTOValeur[];
   protected saisieMM: string = "200;100;50;20;5";
-  protected moyennesMobiles: number[] = this.convertirString(this.saisieMM);
+
+  // données pour la vue
+  protected moyennesMobiles: number[] = this.stringToArray(this.saisieMM);
   protected lignes?: Ligne[];
+  protected valeursSelectionnees: DTOValeur[] = [];
 
   // privé
-  private valeur?: DTOValeur;
   private statistiques: any = {};
+  private valeurByTicker?: Map<string, DTOValeur>;
 
-  constructor(private valeursService: ValeursService,
-              private coursService: CoursService) {
+  constructor(private portefeuillesService: PortefeuillesService,
+              private valeursService: ValeursService,
+              private coursService: CoursService,
+              private messageService: MessageService,
+              private translateService: TranslateService) {
   }
 
   ngOnInit(): void {
+    this.portefeuilles = this.portefeuillesService.charger();
     this.valeursService.chargerValeurs().subscribe(valeurs => {
+      this.valeurByTicker = new Map<string, DTOValeur>();
+      valeurs.forEach(valeur => this.valeurByTicker!.set(valeur.ticker, valeur));
       valeurs.sort((v1, v2) => v1.libelle.localeCompare(v2.libelle));
       this.valeurs = valeurs;
       this.loading = false;
     });
   }
 
-  protected valeurSelectionnee(event: SelectChangeEvent) {
-    this.valeur = event.value;
-    this.loading = true;
-    this.coursService.chargerCoursTickerWithLimit(this.valeur!.ticker, 100)
-      .subscribe(cours => {
-        this.calculerStats(this.statistiques, cours);
-        this.lignes = this.convertirStatsEnTableau(this.statistiques);
-        this.loading = false;
-      });
+  protected chargerValeur(event: SelectChangeEvent) {
+    if (event.value) {
+      const valeur: DTOValeur = event.value;
+      this.lignes = undefined;
+      this.coursService.chargerCoursTickerWithLimit(valeur.ticker, StatistiquesMoyennesMobilesComponent.NB_COURS_MAX)
+        .subscribe(cours => {
+          this.calculerStats(this.statistiques, cours, valeur);
+          this.lignes = this.convertirStatsEnTableau(this.statistiques);
+        });
+    }
   }
 
   protected moyennesMobilesModifiees(event: any) {
-    this.moyennesMobiles = this.convertirString(event.target.value);
-    this.saisieMM = this.convertirArray(this.moyennesMobiles);
-    this.statistiques = {};
+    this.moyennesMobiles = this.stringToArray(event.target.value);
+    this.saisieMM = this.arrayToString(this.moyennesMobiles);
+    this.reinitialiser();
   }
 
-  private convertirString(liste: string): number[] {
+  private stringToArray(liste: string): number[] {
     return liste.split(';')
       .map(v => Number(v))
       .filter(v => Number.isInteger(v) && v > 0);
   }
 
-  private convertirArray(moyennesMobiles: number[]): string {
+  private arrayToString(moyennesMobiles: number[]): string {
     if (moyennesMobiles.length > 0) {
       return moyennesMobiles
         .map(m => String(m))
@@ -83,20 +105,39 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
     return '';
   }
 
-  private calculerStats(statistiques: any, cours: DTOCoursTicker[]) {
-    for (let i = cours.length - 1; i > 0; i--) {
-      const c1: DTOCoursTicker = cours[i];
-      const c2: DTOCoursTicker = cours[i - 1];
-      let s = statistiques;
-      for (const i of this.moyennesMobiles) {
-        if (c1.cloture < c1.moyennesMobiles[i]) {
-          s = this.initialiserPropriete(s, 'm-', {});
-        } else {
-          s = this.initialiserPropriete(s, 'm+', {});
+  private calculerStats(statistiques: any, coursAntiChronologique: DTOCoursTicker[], valeur: DTOValeur) {
+    if (this.verifierCours(coursAntiChronologique, valeur)) {
+      this.valeursSelectionnees.push(valeur);
+      for (let i = coursAntiChronologique.length - 1; i > 0; i--) {
+        const c1: DTOCoursTicker = coursAntiChronologique[i];
+        const c2: DTOCoursTicker = coursAntiChronologique[i - 1];
+        let s = statistiques;
+        for (const i of this.moyennesMobiles) {
+          if (c1.cloture < c1.moyennesMobiles[i - 1]) {
+            s = this.initialiserPropriete(s, 'm-', {});
+          } else {
+            s = this.initialiserPropriete(s, 'm+', {});
+          }
         }
+        this.initialiserPropriete(s, 'p', [])
+          .push((c2.cloture / c1.cloture) - 1);
       }
-      this.initialiserPropriete(s, 'p', []).push((c2.cloture / c1.cloture) - 1);
     }
+  }
+
+  private verifierCours(coursAntiChronologique: DTOCoursTicker[], valeur: DTOValeur): boolean {
+    const max = Math.max(...this.moyennesMobiles);
+    const erreur = coursAntiChronologique.find(cours => cours.moyennesMobiles.length < max);
+    if (erreur) {
+      const summary = this.translateService.instant('COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.ERREUR');
+      const detail = this.translateService.instant('COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.PAS_ASSEZ_MM', {
+        'nbMM': erreur.moyennesMobiles.length,
+        'valeur': valeur.libelle
+      });
+      this.messageService.add({summary, detail});
+      return false;
+    }
+    return true;
   }
 
   private initialiserPropriete(objet: any, propriete: string, valeurInitiale: any): any {
@@ -113,13 +154,14 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
   }
 
   private convertirStatsEnTableau_(statistiques: any, resultat: Ligne[], moyennesMobiles: string[]) {
-    for (const [cle, valeur] of Object.entries(statistiques)) {
-      if (cle.startsWith('m')) {
-        this.convertirStatsEnTableau_(statistiques[cle], resultat, moyennesMobiles.concat([cle.charAt(1)]));
+    if (statistiques.hasOwnProperty('p')) {
+      resultat.push(this.construireLigne(statistiques['p'], moyennesMobiles));
+    } else {
+      if (statistiques.hasOwnProperty('m-')) {
+        this.convertirStatsEnTableau_(statistiques['m-'], resultat, moyennesMobiles.concat(['-']));
       }
-      if (cle === 'p') {
-        resultat.push(this.construireLigne(statistiques['p'], moyennesMobiles));
-        break;
+      if (statistiques.hasOwnProperty('m+')) {
+        this.convertirStatsEnTableau_(statistiques['m+'], resultat, moyennesMobiles.concat(['+']));
       }
     }
   }
@@ -142,5 +184,45 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
       nbNegatif,
       moyenneNegatif: sommeNegatif / nbNegatif
     };
+  }
+
+  protected chargerPortefeuille(event: SelectChangeEvent) {
+    if (event.value) {
+      const portefeuille: DTOPortefeuille = event.value;
+      this.reinitialiser();
+      this.chargerTickers(portefeuille.tickers.values());
+    }
+  }
+
+  private reinitialiser() {
+    this.lignes = undefined;
+    this.valeursSelectionnees = [];
+    this.statistiques = {};
+  }
+
+  private chargerTickers(iteratorTickers: ArrayIterator<string>) {
+    const next = iteratorTickers.next();
+    if (!next.done) {
+      const valeur = this.valeurByTicker!.get(next.value)!;
+      this.coursService.chargerCoursTickerWithLimit(next.value, StatistiquesMoyennesMobilesComponent.NB_COURS_MAX)
+        .subscribe(cours => {
+          this.calculerStats(this.statistiques, cours, valeur);
+          this.lignes = this.convertirStatsEnTableau(this.statistiques);
+          this.chargerTickers(iteratorTickers);
+        });
+    }
+  }
+
+  protected styleLigne(ligne: Ligne): string {
+    if (ligne.nbPositif >= ligne.nbNegatif * 2) {
+      return 'tres_positif';
+    }
+    if (ligne.nbPositif >= ligne.nbNegatif) {
+      return 'positif';
+    }
+    if (ligne.nbNegatif >= ligne.nbPositif * 2) {
+      return 'tres_negatif';
+    }
+    return 'negatif';
   }
 }
