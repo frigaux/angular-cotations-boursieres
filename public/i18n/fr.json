@@ -743,7 +743,9 @@
       },
       "STATISTIQUES_MOYENNES_MOBILES": {
         "SELECTEUR_VALEURS": "Valeur",
-        "LISTE_MOYENNES_MOBILES": "Moyennes mobiles"
+        "LISTE_MOYENNES_MOBILES": "Moyennes mobiles",
+        "COURS_SUR_MM": "Cours / MM",
+        "COURS_SUIVANT": "Cours suivant"
       }
     }
   },

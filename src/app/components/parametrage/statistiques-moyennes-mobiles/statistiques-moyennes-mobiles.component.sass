@@ -13,18 +13,42 @@
 
     th, td
       padding: 0 0.25rem
-      text-align: center
 
     thead
       th
-        background-color: white
         font-weight: bold
         border-bottom: 1px solid var(--p-tabs-tablist-border-color)
-        width: 3rem
+
+      tr:nth-child(1)
+        th:nth-child(1)
+          background-color: var(--p-blue-200)
+
+        th:nth-child(2)
+          background-color: var(--p-blue-300)
+
+      tr:nth-child(2)
+        th:nth-child(n-4)
+          background-color: var(--p-blue-200)
+          text-align: center
+          width: 3rem
+
+        th:nth-child(n+6)
+          background-color: var(--p-blue-300)
+          text-align: right
+          width: 5rem
 
     tbody
-      tr:hover
-        background-color: white
+      .positif
+        background-color: var(--p-green-300)
+
+      .negatif
+        background-color: var(--p-red-300)
 
       td
         border-bottom: 1px solid var(--p-datatable-body-cell-border-color)
+
+      td:nth-child(n-4)
+        text-align: center
+
+      td:nth-child(n+6)
+        text-align: right

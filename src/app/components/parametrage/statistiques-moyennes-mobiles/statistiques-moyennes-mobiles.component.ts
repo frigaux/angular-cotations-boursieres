@@ -8,6 +8,8 @@ import {InputText} from 'primeng/inputtext';
 import {FormsModule} from '@angular/forms';
 import {CoursService} from '../../../services/cours/cours.service';
 import {DTOCoursTicker} from '../../../services/cours/dto-cours-ticker.interface';
+import {NgClass, PercentPipe} from '@angular/common';
+import {Ligne} from './ligne.interface';
 
 @Component({
   selector: 'app-statistiques-moyennes-mobiles',
@@ -16,7 +18,9 @@ import {DTOCoursTicker} from '../../../services/cours/dto-cours-ticker.interface
     LoaderComponent,
     TranslatePipe,
     InputText,
-    FormsModule
+    FormsModule,
+    PercentPipe,
+    NgClass
   ],
   templateUrl: './statistiques-moyennes-mobiles.component.html',
   styleUrl: './statistiques-moyennes-mobiles.component.sass',
@@ -27,9 +31,9 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
 
   // données pour la vue
   protected valeurs?: DTOValeur[];
-  protected saisieMM: string = "200;100;50;20;10;1";
+  protected saisieMM: string = "200;100;50;20;5";
   protected moyennesMobiles: number[] = this.convertirString(this.saisieMM);
-  protected donnees?: string[][];
+  protected lignes?: Ligne[];
 
   // privé
   private valeur?: DTOValeur;
@@ -53,7 +57,7 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
     this.coursService.chargerCoursTickerWithLimit(this.valeur!.ticker, 100)
       .subscribe(cours => {
         this.calculerStats(this.statistiques, cours);
-        this.donnees = this.convertirStatsEnTableau(this.statistiques);
+        this.lignes = this.convertirStatsEnTableau(this.statistiques);
         this.loading = false;
       });
   }
@@ -84,22 +88,14 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
       const c1: DTOCoursTicker = cours[i];
       const c2: DTOCoursTicker = cours[i - 1];
       let s = statistiques;
-      for (let j = 0; j + 1 < this.moyennesMobiles.length; j++) {
-        const m1 = this.moyennesMobiles[j];
-        const m2 = this.moyennesMobiles[j + 1];
-        if (c1.moyennesMobiles[m1] < c1.moyennesMobiles[m2]) {
-          s = this.initialiserPropriete(s, 'm+', {});
-        } else {
+      for (const i of this.moyennesMobiles) {
+        if (c1.cloture < c1.moyennesMobiles[i]) {
           s = this.initialiserPropriete(s, 'm-', {});
+        } else {
+          s = this.initialiserPropriete(s, 'm+', {});
         }
       }
-      this.initialiserPropriete(s, 'c+', 0);
-      this.initialiserPropriete(s, 'c-', 0);
-      if (c1.cloture < c2.cloture) {
-        s['c+'] += 1;
-      } else {
-        s['c-'] += 1;
-      }
+      this.initialiserPropriete(s, 'p', []).push((c2.cloture / c1.cloture) - 1);
     }
   }
 
@@ -110,21 +106,41 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
     return objet[propriete];
   }
 
-  private convertirStatsEnTableau(statistiques: any): string[][] {
-    const resultat: string[][] = [];
+  private convertirStatsEnTableau(statistiques: any): Ligne[] {
+    const resultat: Ligne[] = [];
     this.convertirStatsEnTableau_(statistiques, resultat, []);
     return resultat;
   }
 
-  private convertirStatsEnTableau_(statistiques: any, resultat: string[][], ligne: string[]) {
+  private convertirStatsEnTableau_(statistiques: any, resultat: Ligne[], moyennesMobiles: string[]) {
     for (const [cle, valeur] of Object.entries(statistiques)) {
       if (cle.startsWith('m')) {
-        this.convertirStatsEnTableau_(statistiques[cle], resultat, ligne.concat([cle.charAt(1)]));
+        this.convertirStatsEnTableau_(statistiques[cle], resultat, moyennesMobiles.concat([cle.charAt(1)]));
       }
-      if (cle.startsWith('c')) {
-        resultat.push(ligne.concat(`${statistiques['c+']}/${statistiques['c-']}`));
+      if (cle === 'p') {
+        resultat.push(this.construireLigne(statistiques['p'], moyennesMobiles));
         break;
       }
     }
+  }
+
+  private construireLigne(pourcentages: number[], moyennesMobiles: string[]): Ligne {
+    let nbPositif = 0, sommePositif = 0, nbNegatif = 0, sommeNegatif = 0;
+    pourcentages.forEach((pourcentage) => {
+      if (pourcentage < 0) {
+        nbNegatif++;
+        sommeNegatif += pourcentage;
+      } else {
+        nbPositif++;
+        sommePositif += pourcentage;
+      }
+    });
+    return {
+      moyennesMobiles,
+      nbPositif,
+      moyennePositif: sommePositif / nbPositif,
+      nbNegatif,
+      moyenneNegatif: sommeNegatif / nbNegatif
+    };
   }
 }

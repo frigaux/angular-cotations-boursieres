@@ -13,20 +13,38 @@
              placeholder="{{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.LISTE_MOYENNES_MOBILES' | translate }}"
              (change)="moyennesMobilesModifiees($event)"/>
     </div>
-    @if (donnees) {
+    @if (lignes) {
       <table>
         <thead>
+        <tr>
+          <th [colSpan]="moyennesMobiles.length">
+            {{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.COURS_SUR_MM' | translate }}
+          </th>
+          <th colspan="4">
+            {{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.COURS_SUIVANT' | translate }}
+          </th>
+        </tr>
+        <tr>
           @for (moyenneMobile of moyennesMobiles; track moyenneMobile) {
             <th>{{ moyenneMobile }}</th>
           }
+          <th>+</th>
+          <th>%+</th>
+          <th>-</th>
+          <th>%-</th>
+        </tr>
         </thead>
         <tbody>
-          @for (ligne of donnees; track ligne) {
-            <tr>
-              @for (cellule of ligne; track cellule) {
-                <td>{{ cellule }}</td>
+          @for (ligne of lignes; track ligne) {
+            <tr
+              [ngClass]="{'positif': ligne.nbPositif >= ligne.nbNegatif, 'negatif': ligne.nbPositif < ligne.nbNegatif}">
+              @for (mm of ligne.moyennesMobiles; track mm) {
+                <td>{{ mm }}</td>
               }
-            </tr>
+              <td>{{ ligne.nbPositif }}</td>
+              <td>{{ ligne.moyennePositif | percent:'1.2-2' }}</td>
+              <td>{{ ligne.nbNegatif }}</td>
+              <td>{{ ligne.moyenneNegatif | percent:'1.2-2' }}</td>
           }
         </tbody>
       </table>
