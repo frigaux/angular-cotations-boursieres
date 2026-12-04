@@ -21,14 +21,14 @@
     </thead>
     <tbody>
       @for (ligne of lignes; track ligne.moyennesMobiles) {
-        <tr [class]="styleLigne(ligne)">
+        <tr>
           @for (mm of ligne.moyennesMobiles; track $index) {
             <td class="moyenne-mobile">{{ mm }}</td>
           }
-          <td>{{ ligne.nbPositif }}</td>
-          <td>{{ ligne.moyennePositif | percent:'1.2-2' }}</td>
-          <td>{{ ligne.nbNegatif }}</td>
-          <td>{{ ligne.moyenneNegatif | percent:'1.2-2' }}</td>
+          <td [class]="styleComparaison(ligne.nbPositif, ligne.nbNegatif)">{{ ligne.nbPositif }}</td>
+          <td [class]="styleComparaison(ligne.moyennePositif, ligne.moyenneNegatif)">{{ ligne.moyennePositif | percent:'1.2-2' }}</td>
+          <td [class]="styleComparaison(ligne.nbNegatif, ligne.nbPositif)">{{ ligne.nbNegatif }}</td>
+          <td [class]="styleComparaison(ligne.moyenneNegatif, ligne.moyennePositif)">{{ ligne.moyenneNegatif | percent:'1.2-2' }}</td>
       }
     </tbody>
   </table>

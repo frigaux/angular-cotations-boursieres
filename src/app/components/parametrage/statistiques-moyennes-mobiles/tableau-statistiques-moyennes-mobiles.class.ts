@@ -13,14 +13,16 @@ export class TableauStatistiquesMoyennesMobiles {
     return dto;
   }
 
-  protected styleLigne(ligne: Ligne): string {
-    if (ligne.nbPositif >= ligne.nbNegatif * 2) {
+  protected styleComparaison(val1: number, val2: number): string {
+    val1 = Math.abs(val1) || 0;
+    val2 = Math.abs(val2) || 0;
+    if (val1 >= val2 * 2) {
       return 'tres_positif';
     }
-    if (ligne.nbPositif >= ligne.nbNegatif) {
+    if (val1 >= val2) {
       return 'positif';
     }
-    if (ligne.nbNegatif >= ligne.nbPositif * 2) {
+    if (val2 >= val1 * 2) {
       return 'tres_negatif';
     }
     return 'negatif';
