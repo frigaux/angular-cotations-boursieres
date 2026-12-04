@@ -31,17 +31,17 @@
     </div>
     <div class="ligne">
       @for (valeur of valeursSelectionnees; track valeur.ticker) {
-        <span class="etiquette" [pTooltip]="valeur.libelle">{{ valeur.ticker }}</span>
+        <span class="etiquette" (click)="retirerValeur(valeur)" [pTooltip]="valeur.libelle">{{ valeur.ticker }}</span>
       }
     </div>
     <div class="ligne">
-      @if (lignesCoursMM) {
-        <app-tableau-cours-sur-moyennes-mobiles
-          [dto]="{moyennesMobiles, lignes: lignesCoursMM}"></app-tableau-cours-sur-moyennes-mobiles>
-      }
       @if (lignesMM) {
         <app-tableau-comparaison-moyennes-mobiles
           [dto]="{moyennesMobiles, lignes: lignesMM}"></app-tableau-comparaison-moyennes-mobiles>
+      }
+      @if (lignesCoursMM) {
+        <app-tableau-cours-sur-moyennes-mobiles
+          [dto]="{moyennesMobiles, lignes: lignesCoursMM}"></app-tableau-cours-sur-moyennes-mobiles>
       }
     </div>
   </div>

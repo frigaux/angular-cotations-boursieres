@@ -49,7 +49,7 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
   // formulaire
   protected portefeuilles?: Array<DTOPortefeuille>;
   protected valeurs?: DTOValeur[];
-  protected saisieMM: string = "20;10;5;2;1";
+  protected saisieMM: string = "200;150;100;50;25;10;5;4;3;2;1";
 
   // données pour la vue
   protected moyennesMobiles: number[] = this.stringToArray(this.saisieMM);
@@ -98,12 +98,28 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
     }
   }
 
+  protected retirerValeur(valeur: DTOValeur) {
+    const tickers = this.valeursSelectionnees
+      .filter(v => v.ticker !== valeur.ticker)
+      .map(valeur => valeur.ticker);
+    this.reinitialiser();
+    this.chargerTickers(tickers.values());
+  }
+
   protected moyennesMobilesModifiees(event: any) {
     this.moyennesMobiles = this.stringToArray(event.target.value);
     this.saisieMM = this.arrayToString(this.moyennesMobiles);
     const tickers = this.valeursSelectionnees.map(valeur => valeur.ticker);
     this.reinitialiser();
     this.chargerTickers(tickers.values());
+  }
+
+  protected chargerPortefeuille(event: SelectChangeEvent) {
+    if (event.value) {
+      const portefeuille: DTOPortefeuille = event.value;
+      this.reinitialiser();
+      this.chargerTickers(portefeuille.tickers.values());
+    }
   }
 
   private stringToArray(liste: string): number[] {
@@ -146,7 +162,7 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
       for (let j = 0; j < this.moyennesMobiles.length - 1; j++) {
         const m1 = this.moyennesMobiles[j];
         const m2 = this.moyennesMobiles[j + 1];
-        if (c1.moyennesMobiles[m1 - 1] > c1.moyennesMobiles[m2 - 1]) {
+        if (c1.moyennesMobiles[m2 - 1] < c1.moyennesMobiles[m1 - 1]) {
           s = this.initialiserPropriete(s, 'm-', {});
         } else {
           s = this.initialiserPropriete(s, 'm+', {});
@@ -216,14 +232,6 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
       nbNegatif,
       moyenneNegatif: sommeNegatif / nbNegatif
     };
-  }
-
-  protected chargerPortefeuille(event: SelectChangeEvent) {
-    if (event.value) {
-      const portefeuille: DTOPortefeuille = event.value;
-      this.reinitialiser();
-      this.chargerTickers(portefeuille.tickers.values());
-    }
   }
 
   private reinitialiser() {
