@@ -1,0 +1,37 @@
+@if (moyennesMobiles && lignes) {
+  <table>
+    <thead>
+    <tr>
+      <th [colSpan]="moyennesMobiles.length - 1">
+        {{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.TABLEAU_COMPARAISON_MM.MM' | translate }}
+      </th>
+      <th colspan="4">
+        {{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.TABLEAU_COMPARAISON_MM.COURS_SUIVANT' | translate }}
+      </th>
+    </tr>
+    <tr>
+      @for (moyenneMobile of moyennesMobiles; track moyenneMobile; let i = $index) {
+        @if (!$last) {
+          <th class="moyenne-mobile">{{ `${moyenneMobile} - ${moyennesMobiles[i + 1]}` }}</th>
+        }
+      }
+      <th>+</th>
+      <th>%+</th>
+      <th>-</th>
+      <th>%-</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (ligne of lignes; track ligne.moyennesMobiles) {
+        <tr [class]="styleLigne(ligne)">
+          @for (mm of ligne.moyennesMobiles; track $index) {
+            <td class="moyenne-mobile">{{ mm }}</td>
+          }
+          <td>{{ ligne.nbPositif }}</td>
+          <td>{{ ligne.moyennePositif | percent:'1.2-2' }}</td>
+          <td>{{ ligne.nbNegatif }}</td>
+          <td>{{ ligne.moyenneNegatif | percent:'1.2-2' }}</td>
+      }
+    </tbody>
+  </table>
+}

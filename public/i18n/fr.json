@@ -745,11 +745,16 @@
         "PORTEFEUILLE": "Portefeuille",
         "VALEUR": "Valeur",
         "LISTE_MOYENNES_MOBILES": "Moyennes mobiles",
-        "COURS_SUR_MM": "Cours / MM",
-        "MM": "Moyennes mobiles",
-        "COURS_SUIVANT": "Cours suivant",
         "ERREUR": "Erreur",
-        "PAS_ASSEZ_MM": "Pas assez de moyennes mobiles ({{nbMM}}) sur la valeur \"{{valeur}}\""
+        "PAS_ASSEZ_MM": "Pas assez de moyennes mobiles ({{nbMM}}) sur la valeur \"{{valeur}}\"",
+        "TABLEAU_COURS_SUR_MM": {
+          "COURS_SUR_MM": "Cours / Moyennes mobiles",
+          "COURS_SUIVANT": "Cours suivant"
+        },
+        "TABLEAU_COMPARAISON_MM": {
+          "MM": "Moyennes mobiles",
+          "COURS_SUIVANT": "Cours suivant"
+        }
       }
     }
   },

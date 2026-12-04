@@ -8,7 +8,6 @@ import {InputText} from 'primeng/inputtext';
 import {FormsModule} from '@angular/forms';
 import {CoursService} from '../../../services/cours/cours.service';
 import {DTOCoursTicker} from '../../../services/cours/dto-cours-ticker.interface';
-import {PercentPipe} from '@angular/common';
 import {Ligne} from './ligne.interface';
 import {PortefeuillesService} from '../../../services/portefeuilles/portefeuilles.service';
 import {DTOPortefeuille} from '../../../services/portefeuilles/dto-portefeuille.interface';
@@ -16,6 +15,12 @@ import {FloatLabel} from 'primeng/floatlabel';
 import {Tooltip} from 'primeng/tooltip';
 import {Toast} from 'primeng/toast';
 import {MessageService} from 'primeng/api';
+import {
+  TableauCoursSurMoyennesMobilesComponent
+} from './tableau-cours-sur-moyennes-mobiles/tableau-cours-sur-moyennes-mobiles.component';
+import {
+  TableauComparaisonMoyennesMobilesComponent
+} from './tableau-comparaison-moyennes-mobiles/tableau-comparaison-moyennes-mobiles.component';
 
 @Component({
   selector: 'app-statistiques-moyennes-mobiles',
@@ -25,10 +30,11 @@ import {MessageService} from 'primeng/api';
     TranslatePipe,
     InputText,
     FormsModule,
-    PercentPipe,
     FloatLabel,
     Tooltip,
-    Toast
+    Toast,
+    TableauCoursSurMoyennesMobilesComponent,
+    TableauComparaisonMoyennesMobilesComponent
   ],
   providers: [MessageService],
   templateUrl: './statistiques-moyennes-mobiles.component.html',
@@ -43,7 +49,7 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
   // formulaire
   protected portefeuilles?: Array<DTOPortefeuille>;
   protected valeurs?: DTOValeur[];
-  protected saisieMM: string = "200;100;50;20;5";
+  protected saisieMM: string = "20;10;5;2;1";
 
   // données pour la vue
   protected moyennesMobiles: number[] = this.stringToArray(this.saisieMM);
@@ -95,7 +101,9 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
   protected moyennesMobilesModifiees(event: any) {
     this.moyennesMobiles = this.stringToArray(event.target.value);
     this.saisieMM = this.arrayToString(this.moyennesMobiles);
+    const tickers = this.valeursSelectionnees.map(valeur => valeur.ticker);
     this.reinitialiser();
+    this.chargerTickers(tickers.values());
   }
 
   private stringToArray(liste: string): number[] {
@@ -242,18 +250,5 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
           this.chargerTickers(iteratorTickers);
         });
     }
-  }
-
-  protected styleLigne(ligne: Ligne): string {
-    if (ligne.nbPositif >= ligne.nbNegatif * 2) {
-      return 'tres_positif';
-    }
-    if (ligne.nbPositif >= ligne.nbNegatif) {
-      return 'positif';
-    }
-    if (ligne.nbNegatif >= ligne.nbPositif * 2) {
-      return 'tres_negatif';
-    }
-    return 'negatif';
   }
 }
