@@ -49,7 +49,7 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
   // formulaire
   protected portefeuilles?: Array<DTOPortefeuille>;
   protected valeurs?: DTOValeur[];
-  protected saisieMM: string = "200;150;100;50;25;10;5;4;3;2;1";
+  protected saisieMM: string = "200,100,50,25,10,5";
 
   // données pour la vue
   protected moyennesMobiles: number[] = this.stringToArray(this.saisieMM);
@@ -123,7 +123,7 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
   }
 
   private stringToArray(liste: string): number[] {
-    return liste.split(';')
+    return liste.split(/[,;]/)
       .map(v => Number(v))
       .filter(v => Number.isInteger(v) && v > 0);
   }
@@ -132,7 +132,7 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
     if (moyennesMobiles.length > 0) {
       return moyennesMobiles
         .map(m => String(m))
-        .reduce((m1, m2) => `${m1};${m2}`);
+        .reduce((m1, m2) => `${m1},${m2}`);
     }
     return '';
   }
