@@ -44,6 +44,9 @@ import {RadioButton} from 'primeng/radiobutton';
 })
 export class StatistiquesMoyennesMobilesComponent implements OnInit {
   private static readonly NB_COURS_MAX = 100;
+  public static readonly TABLEAU_MM = 'MM';
+  public static readonly TABLEAU_COURS = 'COURS';
+  protected readonly composant = StatistiquesMoyennesMobilesComponent;
 
   // chargement des valeurs
   protected loading: boolean = true;
@@ -53,7 +56,7 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
   protected valeurs?: DTOValeur[];
   protected saisieMM: string = "200,100,50,25,10,5";
   protected nbCoursSuivants: number = 1;
-  protected tableau: string = "MM";
+  protected tableau: string = StatistiquesMoyennesMobilesComponent.TABLEAU_MM;
 
   // données pour la vue
   protected moyennesMobiles: number[] = this.stringToArray(this.saisieMM);
@@ -118,7 +121,8 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
     }
   }
 
-  protected rafraichir() {console.log(this.nbCoursSuivants);
+  protected rafraichir() {
+    console.log(this.nbCoursSuivants);
     const tickers = this.valeursSelectionnees.map(valeur => valeur.ticker);
     this.reinitialiser();
     this.chargerTickers(tickers.values());
@@ -142,11 +146,11 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
   private statistiquesValeur(cours: DTOCoursTicker[], valeur: DTOValeur) {
     if (this.verifierCours(cours, valeur)) {
       this.valeursSelectionnees.push(valeur);
-      if (this.tableau === 'COURS') {
+      if (this.tableau === StatistiquesMoyennesMobilesComponent.TABLEAU_COURS) {
         this.calculerStatsCoursMM(this.statistiquesCoursMM, cours, valeur);
         this.lignesCoursMM = this.convertirStatsEnTableau(this.statistiquesCoursMM);
       }
-      if (this.tableau === 'MM') {
+      if (this.tableau === StatistiquesMoyennesMobilesComponent.TABLEAU_MM) {
         this.calculerStatsMM(this.statistiquesMM, cours, valeur);
         this.lignesMM = this.convertirStatsEnTableau(this.statistiquesMM);
       }
