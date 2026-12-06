@@ -122,7 +122,6 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
   }
 
   protected rafraichir() {
-    console.log(this.nbCoursSuivants);
     const tickers = this.valeursSelectionnees.map(valeur => valeur.ticker);
     this.reinitialiser();
     this.chargerTickers(tickers.values());
