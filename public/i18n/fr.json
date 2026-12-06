@@ -745,6 +745,7 @@
         "PORTEFEUILLE": "Portefeuille",
         "VALEUR": "Valeur",
         "LISTE_MOYENNES_MOBILES": "Moyennes mobiles",
+        "NOMBRE_COURS_SUIVANTS": "Nb cours suivants",
         "ERREUR": "Erreur",
         "PAS_ASSEZ_MM": "Pas assez de moyennes mobiles ({{nbMM}}) sur la valeur \"{{valeur}}\"",
         "TABLEAU_COURS_SUR_MM": {
@@ -752,7 +753,7 @@
           "COURS_SUIVANT": "Cours suivant"
         },
         "TABLEAU_COMPARAISON_MM": {
-          "MM": "Moyennes mobiles",
+          "COMPARAISON_MM": "Comparaison entre moyennes mobiles",
           "COURS_SUIVANT": "Cours suivant"
         }
       }

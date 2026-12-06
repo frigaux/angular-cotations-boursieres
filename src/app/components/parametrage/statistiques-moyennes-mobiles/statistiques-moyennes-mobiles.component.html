@@ -8,26 +8,41 @@
   <div class="conteneur">
     <div class="ligne">
       <p-floatlabel>
-        <p-select inputId="portefeuille" #selectPortefeuille
+        <p-select inputId="portefeuille"
                   [options]="portefeuilles" optionLabel="nom"
                   style="width: 10rem; text-align: left;"
-                  (onChange)="chargerPortefeuille($event); selectPortefeuille.clear()"/>
+                  (onChange)="chargerPortefeuille($event)"/>
         <label
           for="portefeuille">{{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.PORTEFEUILLE' | translate }}</label>
       </p-floatlabel>
       <p-floatlabel>
-        <p-select inputId="valeur" #selectValeur
+        <p-select inputId="valeur"
                   [options]="valeurs" optionLabel="libelle"
                   [filter]="true" filterBy="libelle"
                   style="width: 10rem; text-align: left;"
-                  (onChange)="chargerValeur($event); selectValeur.clear()"/>
+                  (onChange)="chargerValeur($event)"/>
         <label for="valeur">
           {{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.VALEUR' | translate }}
         </label>
       </p-floatlabel>
-      <input type="text" pInputText [(ngModel)]="saisieMM"
-             placeholder="{{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.LISTE_MOYENNES_MOBILES' | translate }}"
-             (change)="moyennesMobilesModifiees($event)"/>
+      <p-floatlabel>
+        <input id="saisieMM" type="text" pInputText [(ngModel)]="saisieMM" size="20"
+               (change)="moyennesMobilesModifiees($event)"/>
+        <label
+          for="saisieMM">{{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.LISTE_MOYENNES_MOBILES' | translate }}</label>
+      </p-floatlabel>
+      <p-floatlabel>
+        <input id="nbCoursSuivants" type="number" pInputText [(ngModel)]="nbCoursSuivants" size="20"
+               (change)="rafraichir()"/>
+        <label
+          for="nbCoursSuivants">{{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.NOMBRE_COURS_SUIVANTS' | translate }}</label>
+      </p-floatlabel>
+      <p-radiobutton value="MM" [(ngModel)]="tableau" inputId="MM"/>
+      <label
+        for="MM">{{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.TABLEAU_COMPARAISON_MM.COMPARAISON_MM' | translate }}</label>
+      <p-radiobutton value="COURS" [(ngModel)]="tableau" inputId="COURS"/>
+      <label
+        for="COURS">{{ 'COMPOSANTS.PARAMETRAGE.STATISTIQUES_MOYENNES_MOBILES.TABLEAU_COURS_SUR_MM.COURS_SUR_MM' | translate }}</label>
     </div>
     <div class="ligne">
       @for (valeur of valeursSelectionnees; track valeur.ticker) {
