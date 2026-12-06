@@ -121,6 +121,11 @@ export class StatistiquesMoyennesMobilesComponent implements OnInit {
     }
   }
 
+  protected changerNbCoursSuivants(event: any) {
+    this.nbCoursSuivants = Number(event.target.value) || 1;
+    this.rafraichir();
+  }
+
   protected rafraichir() {
     const tickers = this.valeursSelectionnees.map(valeur => valeur.ticker);
     this.reinitialiser();
