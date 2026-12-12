@@ -2,6 +2,7 @@ div
   display: flex
   flex-direction: row
   align-items: center
+  flex-wrap: wrap
 
   .pi-cog
     cursor: pointer
@@ -12,11 +13,12 @@ div
     flex-direction: row
     align-items: center
     cursor: pointer
-    margin-left: 1rem
+    margin: 0.25rem 0 0.25rem 1rem
     padding: 0.25rem
     border-radius: 0.3rem
     background-color: white
     font-weight: normal
+    flex-wrap: nowrap
 
     span.pi-filter
       color: var(--p-gray-400)
@@ -24,3 +26,11 @@ div
     &.actif
       background-color: var(--p-gray-600)
       color: white
+
+    span
+      white-space: nowrap
+
+  span.condition
+    white-space: nowrap
+    margin: 0.25rem 0 0.25rem 1rem
+    font-weight: bold
